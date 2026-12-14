@@ -1,6 +1,6 @@
 # Anthony Mark Lopez — Digital Solutions Landing Page
 
-React + TypeScript + Vite lead-generation website, under development on `feat/service-landing-page`. The production `main` branch remains unchanged.
+React + TypeScript + Vite lead-generation website. The service landing page was merged into main; Phase 0 changes are reviewed in a separate feature branch.
 
 ## Solutions
 
@@ -16,7 +16,7 @@ Each detail page includes business challenges, growth mechanisms, suggested KPIs
 
 ## Routing & SEO
 
-Routes are selected by path in `src/main.tsx`, and Vercel rewrites deep links to `index.html`. No additional router dependency is required. The detail pages update the page title, description, and Open Graph tags client-side. **Note:** Client-side metadata updates are not equivalent to unique prerendered HTML for SEO/social crawlers; static prerendering or SSR should be added before a search-focused production launch.
+Routes are resolved by `shared/routes.ts`, with explicit Vercel rewrites for known solution paths and privacy. Unknown paths are not rewritten. No additional router dependency is required. The detail pages update the page title, description, and Open Graph tags client-side. **Note:** Client-side metadata updates are not equivalent to unique prerendered HTML for SEO/social crawlers; static prerendering or SSR should be added before a search-focused production launch.
 
 ## Automatic lead capture — Supabase + Resend (no paid domain required)
 
@@ -58,7 +58,7 @@ All keys belong in Vercel's secret environment, **not in GitHub**. `RESEND_FROM_
 
 Submit a test inquiry, check for a new row in **Supabase Table Editor → portfolio_leads**, and confirm the status. In `testing` mode, check the account email and Resend logs; acknowledgments are intentionally marked `skipped`. In `off` mode, both notification statuses are marked `skipped`. Do not assume that a completed request means email delivery was successful; check the recorded notification status.
 
-**Security:** The Vercel server-only API validates input, requires consent, uses a hidden bot-trap, enforces rate limiting via an atomic Supabase function, and escapes outgoing email HTML. The tables have RLS enabled and no public read/write grants. Configure additional bot protection and a privacy/retention policy before public launch.
+**Security:** The Vercel server-only API validates input, requires consent, uses a hidden bot-trap, enforces rate limiting via an atomic Supabase function, and escapes outgoing email HTML. The tables have RLS enabled and no public read/write grants. Phase 0 adds Turnstile verification and a draft privacy notice. Review the notice and configure data retention before launch.
 
 **Important:** These files set up the implementation; a dedicated Supabase project, database SQL, and Vercel credentials still need to be configured. Without the required Supabase variables, the endpoint returns a 503 error. No production deployment or domain changes have been made.
 
@@ -75,4 +75,11 @@ Test the homepage plus all five direct `/solutions/*` URLs, including refresh, b
 
 ## Deployment safety
 
-GitHub branch: `feat/service-landing-page`. Use preview deployments. Do not merge into `main` or change the live production domain until approved.
+Use a feature branch. Use preview deployments. Do not merge into `main` or change the live production domain until approved.
+
+## Phase 0 release checklist
+
+- Create a Cloudflare Turnstile widget for the preview and production hostnames. Set VITE_TURNSTILE_SITE_KEY (public), TURNSTILE_SECRET_KEY (private), TURNSTILE_HOSTNAMES (comma-separated exact hostnames) in Vercel. Production fails closed if server settings are absent; preview can omit all three for local tests. Never promote until a real preview inquiry passes. See https://developers.cloudflare.com/turnstile/get-started/server-side-validation/.
+- Run database/phase0_security_audit.sql in the dedicated portfolio Supabase SQL editor and check security advisors; do not run on other projects. Existing setup SQL is unchanged.
+- Confirm retention/deletion procedures, review the draft privacy notice, and schedule cleanup of expired rate-limit records before launch. Review CSP with actual preview network requests.
+- Run npm ci, npm run lint, npm test, npm run build, npm run audit:deps. CI runs these on PRs. Test all five routes, /privacy, unknown HTTP 404, keyboard navigation, mobile layout and valid/invalid form requests; check stored lead and notification statuses. Vite alone does not serve the API; use a Vercel preview for end-to-end testing.

@@ -1,12 +1,10 @@
-import { createHash } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 
 // Vercel Node.js Function. Runs only on the server: never import into src/.
 // The current Supabase sb_secret_* key belongs in SUPABASE_SECRET_KEY.
-const ALLOWED_SOLUTIONS = new Set([
-  'GHL Specialist', 'Web Specialist', 'Graphic Design',
-  'Social Media Management', 'Technical Support',
-  'Multiple Services / Not Sure Yet',
-]);
+import { ALLOWED_SERVICES } from '../shared/services.ts';
+import { cleanSource } from '../shared/attribution.ts';
+const ALLOWED_SOLUTIONS = new Set<string>(ALLOWED_SERVICES);
 
 type LeadPayload = {
   name: string;
@@ -55,7 +53,7 @@ function validate(raw: unknown): { lead?: LeadPayload; error?: string; honeypot?
   if (message.length < 10 || message.length > 3000) return { error: 'Project details should be 10–3000 characters.' };
   if (input.consent !== true) return { error: 'Please confirm you agree to be contacted about this inquiry.' };
   if (source_path.length > 350 || !source_path.startsWith('/') || source_path.startsWith('//')) return { error: 'Invalid source page.' };
-  return { lead: { name, email, company: company || null, solution, message, source_path, consent_to_contact: true } };
+  return { lead: { name, email, company: company || null, solution, message, source_path: cleanSource(source_path), consent_to_contact: true } };
 }
 
 function serviceHeaders() {
@@ -112,6 +110,12 @@ export async function POST(request: Request) {
     return response({ error: 'Inquiry submission is temporarily unavailable. Please try again later.' }, 503);
   }
 
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const allowedHosts = (process.env.TURNSTILE_HOSTNAMES || '').split(',').map(host => host.trim().toLowerCase()).filter(Boolean);
+  if ((process.env.VERCEL_ENV === 'production' || turnstileSecret) && (!turnstileSecret || !allowedHosts.length)) {
+    console.error('Turnstile configuration missing.');
+    return response({ error: 'Inquiry verification is temporarily unavailable.' }, 503);
+  }
   const origin = request.headers.get('origin');
   if (origin) {
     try {
@@ -141,12 +145,29 @@ export async function POST(request: Request) {
   if (parsed.honeypot) return response({ ok: true, message: 'Inquiry received.' }, 200);
   if (!parsed.lead) return response({ error: parsed.error || 'Invalid submission.' }, 400);
   const lead = parsed.lead;
+  if (turnstileSecret) {
+    const token = clean((raw as Record<string, unknown>).turnstile_token, 2048);
+    if (!token || token.length > 2048) return response({ error: 'Please complete the security verification.' }, 400);
+    try {
+      const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: turnstileSecret, response: token }), signal: AbortSignal.timeout(6000),
+      });
+      if (!check.ok) throw Error('Verification unavailable');
+      const verified = await check.json() as { success?: boolean; hostname?: string; action?: string };
+      if (!verified.success || verified.action !== 'portfolio_inquiry' || !allowedHosts.includes((verified.hostname || '').toLowerCase()) || verified.hostname?.toLowerCase() !== new URL(request.url).hostname.toLowerCase()) {
+        return response({ error: 'Security verification failed. Please try again.' }, 400);
+      }
+    } catch {
+      return response({ error: 'Security verification is temporarily unavailable. Please try again.' }, 503);
+    }
+  }
 
   // The original IP is not written to the database. Only a salted digest is used for rate limiting.
   const ip = (request.headers.get('x-vercel-forwarded-for') ||
     request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
-  const fingerprint = createHash('sha256')
-    .update(`${process.env.LEAD_HASH_SALT}:${ip}`).digest('hex');
+  const fingerprint = createHmac('sha256', process.env.LEAD_HASH_SALT)
+    .update(ip).digest('hex');
 
   try {
     const claim = await dbRequest('rpc/claim_portfolio_lead_slot', 'POST', {

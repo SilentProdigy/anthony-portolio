@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
-import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Check, ChevronDown, CircleCheck,
-  ClipboardList, Code2, Headphones, Mail, Menu, Megaphone, Palette, ShieldCheck,
-  Target, Workflow, Pause, Play, X,
-} from 'lucide-react';
-import profilePhoto from './assets/img/anthony-portrait.webp';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Check, ChevronDown, CircleCheck, ClipboardList, Code2, Headphones, Mail, Megaphone, Palette, ShieldCheck, Target, Workflow, Pause, Play } from 'lucide-react';
+import Header from './components/Header';
+import Footer from './components/Footer';
 import { getSolution, solutions, solutionHref, type Solution } from './solutionContent';
 import './landing.css';
 import './solutions.css';
@@ -18,38 +15,7 @@ const icons = {
   'technical-support': Headphones,
 };
 
-const slug = window.location.pathname.split('/').filter(Boolean)[1] ?? '';
-const currentSolution = getSolution(slug);
 const contactHref = (s: Solution) => `/?solution=${encodeURIComponent(s.slug)}#contact`;
-
-function SolutionHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  return <header className="site-header">
-    <div className="container header-inner">
-      <a href="/" className="brand" aria-label="Anthony Mark Lopez — Home">
-        <img src={profilePhoto} alt="" className="brand-avatar" />
-        <span className="brand-copy"><strong>Anthony Mark Lopez</strong><small>Digital Solutions Specialist</small></span>
-      </a>
-      <nav className={`main-nav ${menuOpen ? 'open' : ''}`} id="solution-navigation" aria-label="Main navigation">
-        <details className="solutions-nav-menu">
-          <summary>Solutions <ChevronDown size={15} aria-hidden="true" /></summary>
-          <div className="solutions-nav-panel">
-            <a href="/#solutions" onClick={() => setMenuOpen(false)}>View all solutions</a>
-            {solutions.map(s=><a key={s.slug} href={solutionHref(s.slug)} onClick={() => setMenuOpen(false)} aria-current={currentSolution?.slug===s.slug?'page':undefined}>{s.name}</a>)}
-          </div>
-        </details>
-        <a href="/#work">Selected Work</a>
-        <a href="/#process">Process</a>
-        <a href="/#faq">FAQs</a>
-        <a className="nav-mobile-contact" href={currentSolution ? contactHref(currentSolution) : '/#contact'}>Discuss Your Project <ArrowUpRight size={16} /></a>
-      </nav>
-      <div className="header-actions">
-        <a className="button button-primary nav-contact" href={currentSolution ? contactHref(currentSolution) : '/#contact'}>Get a Free Consultation <ArrowUpRight size={17} aria-hidden="true"/></a>
-        <button type="button" className="menu-button" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} aria-controls="solution-navigation" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={25}/>:<Menu size={25}/>}</button>
-      </div>
-    </div>
-  </header>;
-}
 
 function GrowthDiagram({ solution }: { solution: Solution }) {
   const Icon = icons[solution.slug as keyof typeof icons];
@@ -204,7 +170,8 @@ function SolutionSections({solution}:{solution:Solution}) {
   </main>;
 }
 
-export default function SolutionPage() {
+export default function SolutionPage({ slug }: { slug: string }) {
+  const currentSolution = getSolution(slug);
   useEffect(()=>{
     if (!currentSolution) {document.title='Page Not Found | Anthony Mark Lopez';return;}
     document.title=`${currentSolution.name} Solutions for Business Growth | Anthony Mark Lopez`;
@@ -215,12 +182,12 @@ export default function SolutionPage() {
     if(title)title.content=document.title;
     const ogdesc=document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
     if(ogdesc)ogdesc.content=description.slice(0,160);
-  },[]);
+  },[currentSolution]);
   return <div className="site-shell solution-page">
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <SolutionHeader/>
+    <Header activeSlug={slug}/>
     {currentSolution ? <SolutionSections solution={currentSolution}/> : <main id="main-content" className="section"><div className="container solution-not-found"><ClipboardList size={42}/><h1>Solution page not found.</h1><p>The page you're looking for isn't available.</p><a className="button button-primary" href="/#solutions"><ArrowLeft size={17}/> Browse Solutions</a></div></main>}
-    <footer className="footer"><div className="container footer-inner"><a href="/" className="footer-brand"><img src={profilePhoto} alt=""/> Anthony Mark Lopez</a><span>Digital solutions · Web · GHL · Design · Support</span><span>© {new Date().getFullYear()} All rights reserved.</span></div></footer>
+    <Footer/>
     {currentSolution && <a href={contactHref(currentSolution)} className="mobile-sticky-cta"><ShieldCheck size={17} aria-hidden="true"/> Discuss Your Project <ArrowUpRight size={16} aria-hidden="true"/></a>}
   </div>;
 }
