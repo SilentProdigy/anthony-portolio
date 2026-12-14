@@ -2,18 +2,18 @@ import { useState, useEffect } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import profilePhoto from '../assets/img/anthony-portrait.webp';
 import { solutions, solutionHref } from '../solutionContent';
+import { inquirySlug } from '../../shared/portfolio.ts';
 const nav = [
   { href: '#solutions', title: 'Solutions' },
-  { href: '#web', title: 'Web Solutions' },
-  { href: '#work', title: 'Selected Work' },
-  { href: '#process', title: 'Process' },
-  { href: '#faq', title: 'FAQs' },
+  { href: '/portfolio', title: 'Portfolio' },
+  { href: '/about', title: 'About' },
+  { href: '/contact', title: 'Contact' },
 ];
 
 
 export default function Header({ home = false, activeSlug }: { home?: boolean; activeSlug?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const contactUrl = home ? '#contact' : activeSlug ? `/?solution=${encodeURIComponent(activeSlug)}#contact` : '/#contact';
+  const contactUrl = activeSlug ? `/contact?solution=${encodeURIComponent(inquirySlug(activeSlug))}&interest=${encodeURIComponent(activeSlug)}` : '/contact';
   useEffect(() => {
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileMenuOpen(false); };
     window.addEventListener('keydown', close);
@@ -23,7 +23,7 @@ export default function Header({ home = false, activeSlug }: { home?: boolean; a
         <div className="container header-inner">
           <a href={home ? "#top" : "/"} className="brand" aria-label="Anthony Mark Lopez — Home" onClick={() => setMobileMenuOpen(false)}>
             <img src={profilePhoto} alt="" className="brand-avatar" />
-            <span className="brand-copy"><strong>Anthony Mark Lopez</strong><small>Digital Solutions Specialist</small></span>
+            <span className="brand-copy"><strong>Anthony Mark Lopez</strong><small>Full-Stack Developer</small></span>
           </a>
           <nav className={`main-nav ${mobileMenuOpen ? 'open' : ''}`} id="main-navigation" aria-label="Main navigation">
             {nav.map((item) => item.title === 'Solutions' ? (
@@ -34,7 +34,7 @@ export default function Header({ home = false, activeSlug }: { home?: boolean; a
                   {solutions.map(s => <a key={s.slug} href={solutionHref(s.slug)} aria-current={activeSlug===s.slug ? "page" : undefined} onClick={() => setMobileMenuOpen(false)}>{s.name}</a>)}
                 </div>
               </details>
-            ) : <a key={item.href} href={home ? item.href : `/${item.href}`} onClick={() => setMobileMenuOpen(false)}>{item.title}</a>)}
+            ) : <a key={item.href} href={item.href} aria-current={window.location.pathname.replace(/\/$/, '') === item.href ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>{item.title}</a>)}
             <a className="nav-mobile-contact" href={contactUrl} onClick={() => setMobileMenuOpen(false)}>Discuss Your Project <ArrowUpRight size={16} /></a>
           </nav>
           <div className="header-actions">

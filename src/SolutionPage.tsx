@@ -7,7 +7,10 @@ import './landing.css';
 import './solutions.css';
 import './solutionFlow.css';
 
+import { inquirySlug } from '../shared/portfolio.ts';
 const icons = {
+  'business-systems': Code2,
+  'ai-integrations': Workflow,
   'ghl-automation': Workflow,
   'web-development': Code2,
   'graphic-design': Palette,
@@ -15,7 +18,7 @@ const icons = {
   'technical-support': Headphones,
 };
 
-const contactHref = (s: Solution) => `/?solution=${encodeURIComponent(s.slug)}#contact`;
+const contactHref = (s: Solution) => `/contact?solution=${encodeURIComponent(inquirySlug(s.slug))}&interest=${encodeURIComponent(s.slug)}`;
 
 function GrowthDiagram({ solution }: { solution: Solution }) {
   const Icon = icons[solution.slug as keyof typeof icons];

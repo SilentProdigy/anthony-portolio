@@ -1,0 +1,22 @@
+ANTHONY MARK LOPEZ
+Full-Stack Developer & Digital Solutions Specialist
+Email: lopez.anthonymark16@gmail.com
+GitHub: https://github.com/SilentProdigy
+Portfolio: https://anthony-portolio.vercel.app
+
+PROFILE
+I build websites, custom business applications and connected digital workflows, combining frontend development, backend integration, CRM automation and visual design.
+
+CAPABILITIES
+- React, Next.js, TypeScript, JavaScript, HTML, CSS
+- Node.js, PHP, Laravel, Supabase, PostgreSQL, MySQL
+- WordPress, Elementor, WooCommerce, Shopify, Liquid
+- GoHighLevel, funnels, workflows, webhooks and API integrations
+- Figma, Canva, Photoshop, GitHub and Vercel
+
+SELECTED PROJECTS
+Vouxr Rewards: https://vouxr-ai.vercel.app/
+FleeTracker: https://fleetrackr.vercel.app/
+Eagles-Wings POS: https://eagles-wings-pos.vercel.app/
+
+This professional summary is not a full chronological CV. References and formal employment history can be provided separately.
