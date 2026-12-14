@@ -1,4 +1,5 @@
-const KEYS = ['solution', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+import { resolveRoute } from './routes.ts';
+const KEYS = ['solution', 'interest', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 export function cleanSource(value: string): string {
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\') || value.length > 350) return '/';
   const url = new URL(value, 'https://portfolio.invalid');
@@ -8,6 +9,6 @@ export function cleanSource(value: string): string {
     if (entry && /^[a-zA-Z0-9_.~ -]{1,80}$/.test(entry)) result.set(key, entry);
   }
   const query = result.toString();
-  const path = url.pathname === '/' || /^\/solutions\/[a-z-]+\/?$/.test(url.pathname) ? url.pathname : '/';
+  const path = resolveRoute(url.pathname).kind !== 'not-found' ? url.pathname : '/';
   return (path + (query ? '?' + query : '')).slice(0, 350);
 }

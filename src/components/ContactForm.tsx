@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Send, ArrowRight, CircleCheck } from 'lucide-react';
 import { services } from '../data/services';
 import { solutions } from '../solutionContent';
+import { isExpertiseSlug } from '../../shared/portfolio.ts';
 import { OTHER_SERVICE } from '../../shared/services.ts';
 import Turnstile from './Turnstile';
 const EMAIL = 'lopez.anthonymark16@gmail.com';
@@ -10,6 +11,8 @@ export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
   const [widgetVersion, setWidgetVersion] = useState(0);
+  const interest = new URLSearchParams(window.location.search).get('interest') || '';
+  const selectedInterest = isExpertiseSlug(interest) ? solutions.find(s=>s.slug===interest)?.name : undefined;
   const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -72,7 +75,7 @@ export default function ContactForm() {
           </select>
         </label>
         <label className="full">Project details *
-          <textarea name="message" required minLength={10} maxLength={3000} rows={5} placeholder="What are you looking to build, improve, or solve?" />
+          <textarea name="message" required minLength={10} maxLength={3000} rows={5} defaultValue={selectedInterest ? 'I am interested in ' + selectedInterest + '. ' : ''} placeholder="What are you looking to build, improve, or solve?" />
         </label>
         <div className="lead-honeypot" aria-hidden="true">
           <label htmlFor="lead-website-field">Leave this field empty</label>

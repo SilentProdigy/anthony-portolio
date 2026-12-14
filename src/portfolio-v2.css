@@ -1,0 +1,30 @@
+/* Portfolio 2.0: extend the existing visual system, without changing the lead API. */
+.v2-hero{padding:clamp(64px,9vw,120px) 0;background:linear-gradient(140deg,#f1f5ff,#fff 70%);border-bottom:1px solid var(--stroke)}
+.v2-hero h1{font-size:clamp(38px,6vw,75px);line-height:1.08;letter-spacing:-.065em;max-width:900px;margin-bottom:24px}
+.v2-hero h1 span{color:var(--blue)}
+.v2-lead{font-size:clamp(16px,2vw,20px);line-height:1.75;color:var(--muted);max-width:720px}
+.v2-about-grid,.v2-case-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.v2-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.v2-portrait{position:relative;max-width:380px;justify-self:center;border:1px solid var(--stroke);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 65px #17245013}
+.v2-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.v2-portrait>div{padding:22px;display:grid;gap:6px}.v2-portrait span{font-size:13px;color:var(--muted)}
+.v2-panel{background:#fff;border:1px solid var(--stroke);border-radius:18px;padding:clamp(20px,3vw,32px);min-width:0}
+.v2-panel h3{font-size:19px;line-height:1.35;margin-bottom:12px}.v2-panel h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.04em}
+.v2-panel p,.v2-outcome p{color:var(--muted);line-height:1.75;margin-bottom:0}
+.v2-panel>svg{color:var(--blue);margin-bottom:16px}
+.v2-panel .section-kicker{margin-bottom:10px}
+.v2-skills{background:var(--light)}
+.v2-skill-grid,.v2-case-grid,.v2-expertise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.v2-expertise-grid{margin-top:22px}.v2-expertise-grid a:hover{border-color:var(--blue)}.v2-expertise-grid .inline-link{margin-top:16px}
+.v2-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.v2-tags span{padding:7px 11px;background:#f1f4fa;border-radius:7px;color:#35415f;font-size:12px;font-weight:700}
+.v2-more{margin-top:24px}.v2-work-heading{display:flex;justify-content:flex-end;margin-bottom:16px}
+.v2-about-strip{padding:58px 0;background:#f5f7ff}.v2-about-strip>.container{display:flex;align-items:center;justify-content:space-between;gap:24px}.v2-about-strip h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.045em;max-width:760px}.v2-about-strip p{color:var(--muted);margin:0}
+.v2-filters{display:flex;flex-wrap:wrap;gap:10px}.v2-filters button{border:1px solid var(--stroke);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:700;font-size:13px}.v2-filters button[aria-pressed=true]{background:#2459d8;color:#fff;border-color:#2459d8}.v2-result{color:var(--muted);font-size:13px;margin:18px 0}.v2-project-list{padding-top:50px}
+.v2-cta{text-align:center;background:var(--light)}.v2-cta h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.05em}.v2-cta p{color:var(--muted);line-height:1.7}
+.v2-back{margin-bottom:28px}.v2-case-hero .project-media{border-radius:20px;min-height:260px;border:1px solid var(--stroke);overflow:hidden}
+.project-diagram{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:220px;padding:24px;background:#13214b;color:#fff;text-align:center}.project-diagram>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.project-diagram>div span{background:#ffffff15;border:1px solid #ffffff25;padding:10px;border-radius:8px;font-size:11px}.project-diagram small{font-size:11px;color:#c2d1ff}
+.v2-checks{list-style:none;padding:0;margin:0;display:grid;gap:13px;color:var(--muted)}.v2-checks li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}.v2-checks svg{color:var(--blue);flex:none;margin-top:3px}
+.v2-workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.v2-outcome{margin-top:34px;max-width:800px}.v2-contact{padding-top:clamp(56px,8vw,110px)}.v2-contact h1{font-size:clamp(38px,5vw,64px);line-height:1.12;letter-spacing:-.05em}.v2-contact .contact-copy p{line-height:1.7}
+.v2-footer-nav{display:flex;gap:14px;flex-wrap:wrap}.v2-footer-nav a:hover,.main-nav a[aria-current=page]{color:var(--blue)}
+@media(max-width:850px){.v2-about-grid,.v2-case-hero{grid-template-columns:1fr}.v2-portrait{justify-self:start}.v2-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.v2-skill-grid,.v2-case-grid,.v2-expertise-grid,.v2-workflow{grid-template-columns:1fr}.v2-about-strip>.container{flex-direction:column;align-items:flex-start}.v2-work-heading{justify-content:flex-start}.v2-actions .button{width:100%}.v2-case-hero .project-media{min-height:220px}}

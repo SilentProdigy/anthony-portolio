@@ -47,6 +47,70 @@
     {
       "source": "/privacy/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/vouxr-rewards",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/vouxr-rewards/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/fleet-tracker",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/fleet-tracker/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/eagles-wings-pos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/eagles-wings-pos/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/solutions/business-systems",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/solutions/business-systems/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/solutions/ai-integrations",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/solutions/ai-integrations/",
+      "destination": "/index.html"
     }
   ],
   "headers": [

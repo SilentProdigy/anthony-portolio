@@ -83,3 +83,7 @@ Use a feature branch. Use preview deployments. Do not merge into `main` or chang
 - Run database/phase0_security_audit.sql in the dedicated portfolio Supabase SQL editor and check security advisors; do not run on other projects. Existing setup SQL is unchanged.
 - Confirm retention/deletion procedures, review the draft privacy notice, and schedule cleanup of expired rate-limit records before launch. Review CSP with actual preview network requests.
 - Run npm ci, npm run lint, npm test, npm run build, npm run audit:deps. CI runs these on PRs. Test all five routes, /privacy, unknown HTTP 404, keyboard navigation, mobile layout and valid/invalid form requests; check stored lead and notification statuses. Vite alone does not serve the API; use a Vercel preview for end-to-end testing.
+
+## Phase 1 — Portfolio 2.0
+
+Adds /about, /portfolio, /contact, three /portfolio/:slug case studies and two specialist solution pages (/solutions/business-systems and /solutions/ai-integrations). New specialist pages map inquiries to the existing Web Specialist category, preserving the deployed database constraint. The professional-profile.txt download is a professional summary, not a verified chronological CV. Case studies do not claim measured business outcomes; Eagles-Wings uses a labeled illustrative graphic until a real screenshot is provided. No new dependencies or schema changes. Verify mobile navigation, all direct routes, contact preselection, live links and accessibility in preview before merging.

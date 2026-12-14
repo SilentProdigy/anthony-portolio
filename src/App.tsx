@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Code2, ExternalLink, Gauge, Globe2, LayoutDashboard, Link2, Mail, MousePointerClick, Pause, Play, ShoppingBag, Sparkles, Wrench, CalendarDays } from 'lucide-react';
-import fleetTrackr from './assets/img/fleetrackr-mobile-app.png';
-import vouxrBanner from './assets/img/vouxr-banner.png';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Code2, Gauge, Globe2, LayoutDashboard, Link2, Mail, MousePointerClick, Pause, Play, ShoppingBag, Sparkles, Wrench, CalendarDays } from 'lucide-react';
+import ProjectCard from './components/ProjectCard';
+import SkillsSection from './components/SkillsSection';
+import { projects } from './data/projects';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ContactForm from './components/ContactForm';
@@ -22,12 +23,6 @@ const webServices = [
   { icon: Link2, name: 'Integrations & Automation', text: 'Connect services, workflows, APIs, webhooks, and back-office systems.' },
   { icon: Gauge, name: 'Performance & SEO', text: 'Speed improvements, technical SEO foundations, accessibility, and UX refinements.' },
   { icon: Wrench, name: 'Maintenance & Troubleshooting', text: 'Bug fixes, updates, platform migrations, domain setup, and technical upkeep.' },
-];
-
-const projects = [
-  { label: 'CUSTOMER LOYALTY · WEB APP', title: 'Vouxr Rewards', description: 'Mobile-first loyalty experiences with membership accounts, points, stamp cards, and business workflows.', href: 'https://vouxr-ai.vercel.app/', image: vouxrBanner, alt: 'Vouxr rewards application preview' },
-  { label: 'FLEET MANAGEMENT · PWA', title: 'FleeTracker', description: 'Rental-management application for managing vehicles, bookings, customers, and business records.', href: 'https://fleetrackr.vercel.app/', image: fleetTrackr, alt: 'FleeTracker mobile application preview' },
-  { label: 'OPERATIONS · BUSINESS SYSTEM', title: 'Eagles-Wings POS', description: 'Multi-store point-of-sale system for sales, inventory, staff workflows, and operational reporting.', href: 'https://eagles-wings-pos.vercel.app/', image: null, alt: '' },
 ];
 
 const faqs = [
@@ -68,12 +63,12 @@ export default function App() {
           <div className="hero-glow hero-glow-two" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="eyebrow"><Sparkles size={15} aria-hidden="true" /> YOUR DIGITAL GROWTH PARTNER</span>
-              <h1>Build better websites. <span>Automate smarter.</span> Grow with confidence.</h1>
-              <p>One reliable partner for GoHighLevel, web development, graphic design, social media management, and technical support—solutions focused on helping your business work better and grow.</p>
+              <span className="eyebrow"><Sparkles size={15} aria-hidden="true" /> FULL-STACK DEVELOPER / DIGITAL SOLUTIONS</span>
+              <h1>I build digital experiences, <span>intelligent systems</span> and automated workflows.</h1>
+              <p>I’m Anthony Mark Lopez. I help businesses connect websites, custom software, CRM automation and design into practical digital solutions.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Get a Free Consultation <ArrowUpRight size={18} aria-hidden="true" /></a>
-                <a className="button button-outline" href="#solutions">Explore Solutions <ArrowRight size={18} aria-hidden="true" /></a>
+                <a className="button button-outline" href="/portfolio">Explore my work <ArrowRight size={18} aria-hidden="true" /></a>
               </div>
               <div className="hero-assurances">
                 <span><CircleCheck size={17} />Business-focused solutions</span>
@@ -108,6 +103,7 @@ export default function App() {
                 </article>;
               })}
             </div>
+            <div className="v2-expertise-grid"><a className="v2-panel" href="/solutions/business-systems"><LayoutDashboard size={25}/><h3>Custom Business Systems</h3><p>Purpose-built apps, dashboards, POS and inventory workflows.</p><span className="inline-link">Explore solution <ArrowUpRight size={17}/></span></a><a className="v2-panel" href="/solutions/ai-integrations"><Sparkles size={25}/><h3>AI Solutions & Integrations</h3><p>Useful AI capabilities and approval-based business automation.</p><span className="inline-link">Explore solution <ArrowUpRight size={17}/></span></a></div>
           </div>
         </section>
 
@@ -131,20 +127,15 @@ export default function App() {
         <section className="section work-section" id="work">
           <div className="container">
             <div className="section-head reveal"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Built for real businesses.<br /><span>Designed for real workflows.</span></h2></div><p>A few practical examples of custom systems and digital experiences I've worked on.</p></div>
+            <div className="v2-work-heading"><a href="/portfolio" className="inline-link">View all projects <ArrowUpRight size={17}/></a></div>
             <div className="work-grid">
-              {projects.map((project) => (
-                <article className="project-card reveal" key={project.title}>
-                  {project.image ? <div className="project-media"><img src={project.image} alt={project.alt} loading="lazy" /></div> :
-                    <div className="project-media project-pos" role="img" aria-label="Illustrative point-of-sale dashboard graphic">
-                      <div className="pos-browser"><span className="pos-dots">● ● ●</span><div className="pos-header">Eagles-Wings <small>POS Overview</small></div><div className="pos-tiles"><i /><i /><i /></div><div className="pos-chart"><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
-                    </div>}
-                  <div className="project-content"><span className="project-category">{project.label}</span><h3>{project.title}</h3><p>{project.description}</p><a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-link">Visit project <ExternalLink size={16} aria-hidden="true" /></a></div>
-                </article>
-              ))}
+              {projects.map(project => <ProjectCard project={project} key={project.slug}/>)}
             </div>
           </div>
         </section>
 
+        <section className="v2-about-strip"><div className="container"><div><span className="section-kicker">MEET YOUR TECHNICAL PARTNER</span><h2>One developer. A connected set of capabilities.</h2><p>My work spans user experience, development, integration and digital operations.</p></div><a className="button button-outline" href="/about">More about me <ArrowUpRight size={17}/></a></div></section>
+        <SkillsSection compact/>
         <section className="section process-section" id="process">
           <div className="container">
             <div className="section-head reveal"><div><span className="section-kicker">04 / HOW WE WORK</span><h2>Clear steps.<br /><span>Less friction.</span></h2></div><p>A straightforward process that starts with your business problem and ends with a practical deliverable.</p></div>
