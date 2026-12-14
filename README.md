@@ -87,3 +87,7 @@ Use a feature branch. Use preview deployments. Do not merge into `main` or chang
 ## Phase 1 — Portfolio 2.0
 
 Adds /about, /portfolio, /contact, three /portfolio/:slug case studies and two specialist solution pages (/solutions/business-systems and /solutions/ai-integrations). New specialist pages map inquiries to the existing Web Specialist category, preserving the deployed database constraint. The professional-profile.txt download is a professional summary, not a verified chronological CV. Case studies do not claim measured business outcomes; Eagles-Wings uses a labeled illustrative graphic until a real screenshot is provided. No new dependencies or schema changes. Verify mobile navigation, all direct routes, contact preselection, live links and accessibility in preview before merging.
+
+## Phase 1 portfolio expansion
+
+Adds three WordPress websites and one Shopify website, with separate category filters, case-study routes, direct website links, homepage groupings and updated downloadable professional profile. Public descriptions for Glyph Consulting, Hiero Talent and Hope Johnson are based on their publicly accessible website content; Majia Lee could not be retrieved, so its entry is limited to confirmed WordPress development and its supplied URL. Website cards are labeled overviews, not screenshots. No database, environment or dependency changes.

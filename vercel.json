@@ -111,6 +111,38 @@
     {
       "source": "/solutions/ai-integrations/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/glyph-consulting",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/glyph-consulting/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/hiero-talent",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/hiero-talent/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/majia-lee",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/majia-lee/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/hope-johnson",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/hope-johnson/",
+      "destination": "/index.html"
     }
   ],
   "headers": [
