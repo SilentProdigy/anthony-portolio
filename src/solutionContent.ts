@@ -1,3 +1,5 @@
+import { SERVICE_CATALOG } from '../shared/services.ts';
+
 export type Solution = {
   slug: string;
   name: string;
@@ -16,7 +18,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: 'ghl-automation',
-    name: 'GHL Specialist',
+    name: SERVICE_CATALOG['ghl-automation'],
     shortName: 'GoHighLevel',
     category: 'CRM & Automation',
     title: 'Capture more opportunities. Follow up with confidence.',
@@ -54,7 +56,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'web-development',
-    name: 'Web Specialist',
+    name: SERVICE_CATALOG['web-development'],
     shortName: 'Web Solutions',
     category: 'Websites & Applications',
     title: 'Build a website that supports real business growth.',
@@ -94,7 +96,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'graphic-design',
-    name: 'Graphic Design',
+    name: SERVICE_CATALOG['graphic-design'],
     shortName: 'Graphic Design',
     category: 'Brand & Creative',
     title: 'Make your brand easier to recognize, trust, and choose.',
@@ -132,7 +134,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'social-media-management',
-    name: 'Social Media Management',
+    name: SERVICE_CATALOG['social-media-management'],
     shortName: 'Social Media',
     category: 'Content & Community',
     title: 'Turn consistent content into stronger customer relationships.',
@@ -170,7 +172,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'technical-support',
-    name: 'Technical Support',
+    name: SERVICE_CATALOG['technical-support'],
     shortName: 'Tech Support',
     category: 'Reliability & Operations',
     title: 'Spend less time troubleshooting. More time serving customers.',
