@@ -28,3 +28,10 @@
 .v2-footer-nav{display:flex;gap:14px;flex-wrap:wrap}.v2-footer-nav a:hover,.main-nav a[aria-current=page]{color:var(--blue)}
 @media(max-width:850px){.v2-about-grid,.v2-case-hero{grid-template-columns:1fr}.v2-portrait{justify-self:start}.v2-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.v2-skill-grid,.v2-case-grid,.v2-expertise-grid,.v2-workflow{grid-template-columns:1fr}.v2-about-strip>.container{flex-direction:column;align-items:flex-start}.v2-work-heading{justify-content:flex-start}.v2-actions .button{width:100%}.v2-case-hero .project-media{min-height:220px}}
+
+/* Website portfolio cards: explicit overview, not simulated client screenshots. */
+.portfolio-home-group + .portfolio-home-group{margin-top:44px}.portfolio-home-group>h3{font-size:clamp(20px,2.5vw,29px);letter-spacing:-.035em;margin:0 0 18px}
+.website-project-visual{display:flex;flex-direction:column;min-height:220px;justify-content:space-between;padding:14px 16px 16px;color:#fff;background:#19335a;text-align:center;gap:12px}
+.website-shopify{background:#17483b}.website-project-top{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff30;padding:8px 10px;border-radius:8px;font-size:11px;min-width:0}.website-project-top span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.website-browser-dots{letter-spacing:2px;font-size:9px;color:#cad9ee;flex:none}
+.website-project-body{display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px 0}.website-project-body strong{font-size:clamp(19px,2.2vw,27px);line-height:1.2;letter-spacing:-.035em}.website-project-body span,.website-project-visual>small{font-size:11px;color:#e0eafa}
+.project-card-links{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center}.project-card-links .project-live-link{color:#52617c}.v2-filter-count{margin-left:3px;font-size:11px;opacity:.85}

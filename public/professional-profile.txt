@@ -15,6 +15,10 @@ CAPABILITIES
 - Figma, Canva, Photoshop, GitHub and Vercel
 
 SELECTED PROJECTS
+WordPress — Glyph Consulting: https://glyph-consulting.com/
+WordPress — Hiero Talent: https://hiero-talent.com/
+WordPress — Majia Lee: https://majialee.com/
+Shopify — Hope Johnson: https://hopejohnson.org/
 Vouxr Rewards: https://vouxr-ai.vercel.app/
 FleeTracker: https://fleetrackr.vercel.app/
 Eagles-Wings POS: https://eagles-wings-pos.vercel.app/

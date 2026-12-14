@@ -126,11 +126,10 @@ export default function App() {
 
         <section className="section work-section" id="work">
           <div className="container">
-            <div className="section-head reveal"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Built for real businesses.<br /><span>Designed for real workflows.</span></h2></div><p>A few practical examples of custom systems and digital experiences I've worked on.</p></div>
+            <div className="section-head reveal"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Built for real businesses.<br /><span>Designed for real workflows.</span></h2></div><p>Explore client websites, ecommerce experiences and custom business applications I have built.</p></div>
             <div className="v2-work-heading"><a href="/portfolio" className="inline-link">View all projects <ArrowUpRight size={17}/></a></div>
-            <div className="work-grid">
-              {projects.map(project => <ProjectCard project={project} key={project.slug}/>)}
-            </div>
+            <div className="portfolio-home-group"><h3>WordPress & Shopify websites</h3><div className="work-grid">{projects.filter(project => project.category === 'WordPress' || project.category === 'Shopify').map(project => <ProjectCard project={project} key={project.slug}/>)}</div></div>
+            <div className="portfolio-home-group"><h3>Web applications & business systems</h3><div className="work-grid">{projects.filter(project => project.category !== 'WordPress' && project.category !== 'Shopify').map(project => <ProjectCard project={project} key={project.slug}/>)}</div></div>
           </div>
         </section>
 

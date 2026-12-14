@@ -26,3 +26,11 @@ test('unknown nested routes and attribution filtering remain safe',()=>{
   assert.equal(resolveRoute('/portfolio/vouxr-rewards/extra').kind,'not-found');
   assert.equal(cleanSource('/contact?interest=business-systems&email=private%40example.com'),'/contact?interest=business-systems');
 });
+
+test('all four website project slugs resolve and preserve safe attribution',()=>{
+  for(const slug of ['glyph-consulting','hiero-talent','majia-lee','hope-johnson']) {
+    assert.ok(PROJECT_SLUGS.some(value=>value===slug));
+    assert.deepEqual(resolveRoute('/portfolio/'+slug),{kind:'project',slug});
+    assert.equal(cleanSource('/portfolio/'+slug+'?utm_source=linkedin&email=private%40example.com'),'/portfolio/'+slug+'?utm_source=linkedin');
+  }
+});
