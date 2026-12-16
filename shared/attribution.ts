@@ -9,6 +9,6 @@ export function cleanSource(value: string): string {
     if (entry && /^[a-zA-Z0-9_.~ -]{1,80}$/.test(entry)) result.set(key, entry);
   }
   const query = result.toString();
-  const path = resolveRoute(url.pathname).kind !== 'not-found' ? url.pathname : '/';
+  const path = !['not-found','admin'].includes(resolveRoute(url.pathname).kind) ? url.pathname : '/';
   return (path + (query ? '?' + query : '')).slice(0, 350);
 }

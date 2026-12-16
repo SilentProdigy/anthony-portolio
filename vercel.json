@@ -151,6 +151,94 @@
     {
       "source": "/thank-you/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/login/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/dashboard/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/leads",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/leads/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/pipeline",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/pipeline/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/tasks",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/tasks/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/projects/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/services/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/content",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/content/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/analytics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/analytics/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/settings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/settings/",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -194,6 +282,32 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

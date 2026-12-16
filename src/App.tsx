@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Code2, Gauge, Globe2, LayoutDashboard, Link2, Mail, MousePointerClick, Pause, Play, ShoppingBag, Sparkles, Wrench, CalendarDays } from 'lucide-react';
+import { contentValue, homeHeadline, homeIntro } from './lib/publicContent';
 import ProjectCard from './components/ProjectCard';
 import SkillsSection from './components/SkillsSection';
 import { projects } from './data/projects';
@@ -64,8 +65,8 @@ export default function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <span className="eyebrow"><Sparkles size={15} aria-hidden="true" /> FULL-STACK DEVELOPER / DIGITAL SOLUTIONS</span>
-              <h1>I build digital experiences, <span>intelligent systems</span> and automated workflows.</h1>
-              <p>I’m Anthony Mark Lopez. I help businesses connect websites, custom software, CRM automation and design into practical digital solutions.</p>
+              <h1>{contentValue('home.headline',homeHeadline)===homeHeadline?<>I build digital experiences, <span>intelligent systems</span> and automated workflows.</>:contentValue('home.headline',homeHeadline)}</h1>
+              <p>{contentValue('home.intro',homeIntro)}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Get a Free Consultation <ArrowUpRight size={18} aria-hidden="true" /></a>
                 <a className="button button-outline" href="/portfolio">Explore my work <ArrowRight size={18} aria-hidden="true" /></a>
