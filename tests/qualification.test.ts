@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseQualification, legacyService, qualificationSummary, BUDGETS, TIMELINES, isSubmissionId } from '../shared/qualification.ts';
+import { resolveRoute } from '../shared/routes.ts';
+import { cleanSource } from '../shared/attribution.ts';
+import { readFileSync } from 'node:fs';
+test('valid multi-service inquiry retains all requested services',()=>{const q=parseQualification({services:['web-development','ai-integrations','web-development'],budget:BUDGETS[1],timeline:TIMELINES[1]});assert.ok(q);assert.deepEqual(q.services,['web-development','ai-integrations']);assert.equal(legacyService(q.services),'Multiple Services / Not Sure Yet');assert.match(qualificationSummary(q),/AI Solutions/);});
+test('specialist services map to legacy category',()=>{assert.equal(legacyService(['business-systems']),'Web Specialist');assert.equal(legacyService(['ai-integrations']),'Web Specialist');assert.equal(legacyService(['ghl-automation']),'GHL Specialist');});
+test('invalid input is rejected and legacy inquiries remain valid',()=>{for(const input of [{services:['bad']},{services:['unsure','web-development']},{services:'bad'},{budget:'fake'},{timeline:'fake'},{project_type:'fake'}])assert.equal(parseQualification(input),null);assert.deepEqual(parseQualification({}),{services:[],budget:null,timeline:null,project_type:null});});
+test('submission identifiers require random UUID format',()=>{assert.equal(isSubmissionId('d2719f13-cc15-4c79-a078-4fbcc7277731'),true);assert.equal(isSubmissionId('bad'),false);});
+test('confirmation route and safe attribution',()=>{assert.equal(resolveRoute('/thank-you').kind,'thank-you');assert.equal(cleanSource('/contact?utm_source=linkedin&email=private%40example.com'),'/contact?utm_source=linkedin');const config=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(config.rewrites.some((r:{source:string})=>r.source==='/thank-you'));});
