@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ADMIN_PAGES, CMS_FIELDS, isCmsKey, isStage, isUuid, csvCell, validDate, legacyStage } from '../shared/admin.ts';
+import { resolveRoute } from '../shared/routes.ts';
+import { cleanSource } from '../shared/attribution.ts';
+import { readFileSync } from 'node:fs';
+test('admin routes resolve without public attribution',()=>{const config=JSON.parse(readFileSync('vercel.json','utf8'));for(const page of ADMIN_PAGES){const path='/admin/'+page;assert.deepEqual(resolveRoute(path),{kind:'admin',page});assert.equal(cleanSource(path),'/');assert.ok(config.rewrites.some((r:{source:string})=>r.source===path));}assert.equal(resolveRoute('/admin/unknown').kind,'not-found');});
+test('CMS keys are restricted and unique',()=>{assert.equal(new Set(CMS_FIELDS.map(f=>f.key)).size,CMS_FIELDS.length);assert.ok(isCmsKey('home.headline'));assert.ok(isCmsKey('project.glyph-consulting.description'));assert.equal(isCmsKey('admin.password'),false);assert.equal(isCmsKey('__proto__'),false);});
+test('pipeline stage maps to existing legacy constraints',()=>{assert.equal(legacyStage('proposal'),'qualified');assert.equal(legacyStage('won'),'closed');assert.equal(legacyStage('lost'),'closed');assert.equal(isStage('arbitrary'),false);assert.equal(isUuid('invalid'),false);});
+test('CSV formula neutralization and escaping',()=>{assert.equal(csvCell('=1+1'),'"\'=1+1"');assert.equal(csvCell('  @SUM(1)'),'"\'  @SUM(1)"');assert.equal(csvCell('hello,"world"'),'"hello,""world"""');});
+test('task dates reject invalid calendar dates',()=>{assert.equal(validDate('2026-02-29'),false);assert.equal(validDate('2028-02-29'),true);assert.equal(validDate('2026-12-17'),true);});
