@@ -3,6 +3,8 @@ import { createHmac } from 'node:crypto';
 // Vercel Node.js Function. Runs only on the server: never import into src/.
 // The current Supabase sb_secret_* key belongs in SUPABASE_SECRET_KEY.
 import { ALLOWED_SERVICES } from '../shared/services.ts';
+import { parseQualification, qualificationSummary, legacyService, isSubmissionId } from '../shared/qualification.ts';
+import { syncGhl } from '../server/ghl.ts';
 import { cleanSource } from '../shared/attribution.ts';
 const ALLOWED_SOLUTIONS = new Set<string>(ALLOWED_SERVICES);
 
@@ -145,6 +147,18 @@ export async function POST(request: Request) {
   if (parsed.honeypot) return response({ ok: true, message: 'Inquiry received.' }, 200);
   if (!parsed.lead) return response({ error: parsed.error || 'Invalid submission.' }, 400);
   const lead = parsed.lead;
+  const input = raw as Record<string, unknown>;
+  const qualification = parseQualification(input);
+  if (!qualification || (input.services !== undefined && !qualification.services.length)) return response({error:'Please choose valid services and project preferences.'},400);
+  if (input.submission_id !== undefined && !isSubmissionId(input.submission_id)) return response({error:'Invalid submission reference.'},400);
+  const enhanced = input.services !== undefined;
+  if (enhanced && lead.message.length > 2500) return response({error:'Project details must be 2500 characters or fewer.'},400);
+  if (enhanced) lead.solution = legacyService(qualification.services);
+  const summary = enhanced ? qualificationSummary(qualification) : '';
+  const structured = process.env.LEAD_STORAGE_MODE === 'structured';
+  if (process.env.GHL_MODE === 'on' && !structured) console.error('HighLevel requires structured lead storage; sync skipped.');
+  const digest = isSubmissionId(input.submission_id) ? createHmac('sha256',process.env.LEAD_HASH_SALT).update(JSON.stringify([input.submission_id,lead,qualification])).digest('hex') : null;
+  const retryId = digest ? [digest.slice(0,8),digest.slice(8,12),'4'+digest.slice(13,16),'8'+digest.slice(17,20),digest.slice(20,32)].join('-') : null;
   if (turnstileSecret) {
     const token = clean((raw as Record<string, unknown>).turnstile_token, 2048);
     if (!token || token.length > 2048) return response({ error: 'Please complete the security verification.' }, 400);
@@ -181,18 +195,21 @@ export async function POST(request: Request) {
       return response({ error: 'Too many inquiries from this connection. Please try again in an hour.' }, 429);
     }
 
-    const inserted = await dbRequest('portfolio_leads?select=id', 'POST', lead, 'return=representation');
+    // The existing UUID primary key provides atomic retry deduplication without a migration.
+    const row = {...lead, ...(retryId ? {id:retryId}:{}), ...(structured ? {services:qualification.services,budget:qualification.budget,timeline:qualification.timeline,project_type:qualification.project_type,crm_status:'pending'} : enhanced ? {message:summary+'\n\n'+lead.message}: {})};
+    const inserted = await dbRequest('portfolio_leads?select=id'+(retryId?'&on_conflict=id':''), 'POST', row, retryId?'resolution=ignore-duplicates,return=representation':'return=representation');
     if (!inserted.ok) {
       console.error('Supabase lead insert failed, status:', inserted.status);
       return response({ error: 'Unable to save the inquiry. Please try again later.' }, 503);
     }
     const rows = await inserted.json() as { id?: string }[];
+    if (retryId && Array.isArray(rows) && rows.length===0) return response({ok:true,message:'Your inquiry has already been received.',reference:retryId},200);
     const id = rows[0]?.id;
     if (!id) throw Error('Supabase insert returned no lead id');
 
     const safeName = escaped(lead.name);
     const safeEmail = escaped(lead.email);
-    const safeMessage = escaped(lead.message).replace(/\n/g, '<br>');
+    const safeMessage = escaped(summary ? summary+'\n\n'+lead.message : lead.message).replace(/\n/g, '<br>');
     const safeCompany = escaped(lead.company || 'Not supplied');
     const safeSolution = escaped(lead.solution);
     const safeSource = escaped(lead.source_path);
@@ -200,14 +217,14 @@ export async function POST(request: Request) {
     const recipient = process.env.LEAD_NOTIFICATION_EMAIL as string;
     const base = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1c2b4a;line-height:1.65">`;
 
-    const [notify, acknowledge] = await Promise.allSettled([
+    const [notify, acknowledge, crm] = await Promise.allSettled([
       emailMode === 'off' ? Promise.resolve(null) : sendEmail({
         from: sender,
         to: [recipient],
         ...(emailMode === 'verified' ? { reply_to: lead.email } : {}),
         subject: `New website inquiry: ${lead.solution}`,
         html: `${base}<h2>New consultation inquiry</h2><p><b>Name:</b> ${safeName}<br><b>Email:</b> ${safeEmail}<br><b>Company / website:</b> ${safeCompany}<br><b>Solution:</b> ${safeSolution}<br><b>Source:</b> ${safeSource}</p><h3>Project details</h3><p>${safeMessage}</p><p>Lead reference: ${escaped(id)}</p></body></html>`,
-        text: `New website inquiry\nName: ${lead.name}\nEmail: ${lead.email}\nCompany: ${lead.company || 'Not supplied'}\nSolution: ${lead.solution}\nSource: ${lead.source_path}\n\n${lead.message}\n\nLead ID: ${id}`,
+        text: `New website inquiry\nName: ${lead.name}\nEmail: ${lead.email}\nCompany: ${lead.company || 'Not supplied'}\nSolution: ${lead.solution}\nSource: ${lead.source_path}\n\n${summary}\n\n${lead.message}\n\nLead ID: ${id}`,
       }, `portfolio-lead-${id}-notify`),
       emailMode === 'verified' ? sendEmail({
         from: sender,
@@ -217,6 +234,7 @@ export async function POST(request: Request) {
         html: `${base}<p>Hi ${safeName},</p><p>Thanks for reaching out about <strong>${safeSolution}</strong>. I've received your project details and will review them.</p><p>I'll reply to this email when I have an update.</p><p>Best,<br>Anthony Mark Lopez</p></body></html>`,
         text: `Hi ${lead.name},\n\nThanks for reaching out about ${lead.solution}. I've received your project details and will review them.\n\nBest,\nAnthony Mark Lopez`,
       }, `portfolio-lead-${id}-ack`) : Promise.resolve(null),
+      structured ? syncGhl(lead) : Promise.resolve('skipped' as const),
     ]);
 
     const notificationStatus = emailMode === 'off' ? 'skipped' :
@@ -229,6 +247,7 @@ export async function POST(request: Request) {
       const updated = await dbRequest(`portfolio_leads?id=eq.${encodeURIComponent(id)}`, 'PATCH', {
         notification_status: notificationStatus,
         acknowledgement_status: acknowledgementStatus,
+        ...(structured ? {crm_status:crm.status==='fulfilled'?crm.value:'failed'} : {}),
       }, 'return=minimal');
       if (!updated.ok) console.error('Failed to update lead notification status:', updated.status);
     } catch {

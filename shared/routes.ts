@@ -6,6 +6,7 @@ export function resolveRoute(pathname: string) {
   if (path === '/privacy') return { kind: 'privacy' as const };
   if (path === '/about') return { kind: 'about' as const };
   if (path === '/portfolio') return { kind: 'portfolio' as const };
+  if (path === '/thank-you') return { kind: 'thank-you' as const };
   if (path === '/contact') return { kind: 'contact' as const };
   const project = /^\/portfolio\/([^/]+)$/.exec(path);
   if (project && isProjectSlug(project[1])) return { kind: 'project' as const, slug: project[1] };
